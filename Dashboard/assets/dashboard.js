@@ -349,7 +349,7 @@ function updateList(currencies) {
   `).join('');
 }
 
-/* ---------- Estilo compartilhado dos gráficos ---------- */
+/* Estilo compartilhado dos gráficos */
 const CHART = {
   palette: ['#a78bfa', '#38bdf8', '#f472b6', '#fbbf24', '#34d399', '#fb7185'],
   axis: '#7d7490',

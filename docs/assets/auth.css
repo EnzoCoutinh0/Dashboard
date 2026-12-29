@@ -1,4 +1,4 @@
-/* ============ Purple Finance — Auth ============ */
+/* Purple Finance — Auth */
 :root{
   --bg:#07050c;
   --surface:#100c18;
@@ -34,7 +34,7 @@ svg.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-w
   -webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 70%);
 }
 
-/* ---- Brand side ---- */
+/* Lado da marca */
 .auth-brand{position:relative;z-index:1;padding:8vh 7vw;display:flex;flex-direction:column;justify-content:center}
 .brand-mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
   background:linear-gradient(135deg,#a78bfa,#6d28d9);
@@ -50,7 +50,7 @@ svg.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-w
 .brand-pills .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(74,222,128,.15)}
 .brand-pills svg.icon{width:15px;height:15px;color:var(--accent-2)}
 
-/* mini preview card for flavour */
+/* cartão de exemplo */
 .brand-preview{margin-top:44px;max-width:420px;padding:18px 20px;border-radius:18px;background:rgba(16,12,24,.7);border:1px solid var(--border);
   backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .brand-preview-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-3)}
@@ -60,7 +60,7 @@ svg.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-w
 .brand-preview-value em{font-style:normal;font-size:13px;font-weight:600;color:var(--success);background:rgba(74,222,128,.1);padding:3px 8px;border-radius:99px}
 .brand-preview svg.spark{width:100%;height:56px;display:block}
 
-/* ---- Card ---- */
+/* Cartão */
 .auth-card{position:relative;z-index:1;width:min(460px,calc(100% - 48px));align-self:center;justify-self:center;
   background:linear-gradient(180deg,rgba(22,17,34,.92),rgba(14,10,22,.92));
   border:1px solid var(--border);border-radius:24px;padding:40px;
