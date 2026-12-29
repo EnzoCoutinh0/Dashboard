@@ -12,10 +12,18 @@
   const page = document.body.dataset.page;
 
   const read = (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
   };
   const write = (key, value) => {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* modo privado */ }
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* modo privado */
+    }
   };
 
   async function hash(text) {
@@ -31,10 +39,16 @@
 
   const session = () => read(SESSION_KEY, null);
   const login = user => write(SESSION_KEY, { nome: user.nome, email: user.email });
-  const logout = () => { try { localStorage.removeItem(SESSION_KEY); } catch {} };
+  const logout = () => {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+    } catch {}
+  };
 
-  const alertIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
-  const okIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>';
+  const alertIcon =
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
+  const okIcon =
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>';
 
   function showAlert(type, message) {
     const form = document.querySelector('.auth-form');
@@ -47,13 +61,26 @@
     form.before(div);
   }
 
-  function flash(message) { try { sessionStorage.setItem('pf_flash', message); } catch {} }
+  function flash(message) {
+    try {
+      sessionStorage.setItem('pf_flash', message);
+    } catch {}
+  }
   function takeFlash() {
-    try { const m = sessionStorage.getItem('pf_flash'); sessionStorage.removeItem('pf_flash'); return m; } catch { return null; }
+    try {
+      const m = sessionStorage.getItem('pf_flash');
+      sessionStorage.removeItem('pf_flash');
+      return m;
+    } catch {
+      return null;
+    }
   }
 
   if (page === 'login' || page === 'cadastro') {
-    if (session()) { location.replace('dashboard.html'); return; }
+    if (session()) {
+      location.replace('dashboard.html');
+      return;
+    }
     const msg = takeFlash();
     if (msg) showAlert('success', msg);
 
@@ -70,7 +97,7 @@
       const senha = event.target.senha.value;
       const users = read(USERS_KEY, []);
       const user = users.find(u => u.email === email);
-      if (!user || user.senha !== await hash(senha)) {
+      if (!user || user.senha !== (await hash(senha))) {
         showAlert('error', 'E-mail ou senha incorretos.');
         return;
       }
@@ -105,11 +132,20 @@
 
   if (page === 'dashboard') {
     const user = session();
-    if (!user) { location.replace('index.html'); return; }
+    if (!user) {
+      location.replace('index.html');
+      return;
+    }
     const nome = user.nome || 'Visitante';
-    document.querySelectorAll('[data-user-name]').forEach(el => { el.textContent = nome; });
-    document.querySelectorAll('[data-user-first]').forEach(el => { el.textContent = nome.split(' ')[0]; });
-    document.querySelectorAll('.avatar').forEach(el => { el.textContent = nome.charAt(0).toUpperCase(); });
+    document.querySelectorAll('[data-user-name]').forEach(el => {
+      el.textContent = nome;
+    });
+    document.querySelectorAll('[data-user-first]').forEach(el => {
+      el.textContent = nome.split(' ')[0];
+    });
+    document.querySelectorAll('.avatar').forEach(el => {
+      el.textContent = nome.charAt(0).toUpperCase();
+    });
     document.querySelector('.logout')?.addEventListener('click', event => {
       event.preventDefault();
       logout();
